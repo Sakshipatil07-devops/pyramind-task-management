@@ -4,6 +4,13 @@ A full-stack task management app built for the Full Stack Developer (Fresher) te
 assessment. Frontend in Next.js (App Router) + Tailwind CSS, backend in NestJS + TypeORM +
 SQLite.
 
+**Live app:** https://frontend-xi-vert-55.vercel.app
+**Live API:** https://pyramid-task-api.onrender.com/api/health
+
+> Note: the API runs on Render's free tier, which spins down after ~15 minutes of inactivity.
+> The first request after idling can take up to 50 seconds to wake it back up — this is normal,
+> not a bug.
+
 ## Stack
 
 | Layer    | Tech                                                              |
