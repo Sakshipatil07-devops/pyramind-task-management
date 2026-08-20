@@ -117,6 +117,22 @@ All routes are prefixed with `/api`.
 Request bodies are validated with `class-validator` (whitelisted, non-whitelisted properties
 rejected). Protected routes require `Authorization: Bearer <token>`.
 
+## Deployment
+
+- **Backend (Render)** — a `render.yaml` blueprint is included at the repo root. In Render:
+  New → Blueprint → connect this repo → it detects `render.yaml` and provisions the API as a
+  free web service, auto-generating `JWT_SECRET`. After the first deploy, note the assigned
+  URL (e.g. `https://pyramid-task-api.onrender.com`) and update the `FRONTEND_URL` env var to
+  your Vercel URL (comma-separate multiple origins if needed) once the frontend is deployed,
+  then redeploy.
+  - **Note:** Render's free tier uses an ephemeral filesystem — the SQLite database resets on
+    redeploys/cold restarts. Fine for demo/review purposes; swap `better-sqlite3` for a managed
+    Postgres (Render offers a free Postgres instance) for persistent data.
+- **Frontend (Vercel)** — Import the repo, set the **root directory** to `frontend`, and add the
+  env var `NEXT_PUBLIC_API_URL` pointing at the deployed backend, e.g.
+  `https://pyramid-task-api.onrender.com/api`. Vercel auto-detects Next.js — no other config
+  needed.
+
 ## Part 2 — Product Understanding
 
 Not included in this repository — the AbleSpace Caseload/Take Data workflow requires access to
