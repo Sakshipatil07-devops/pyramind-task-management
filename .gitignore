@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.local
+*.log
+
+# backend
+backend/dist/
+backend/data/
+
+# frontend
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
